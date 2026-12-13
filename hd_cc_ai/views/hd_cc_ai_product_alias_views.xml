@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hd_cc_ai_product_alias_view_tree" model="ir.ui.view">
+        <field name="name">hd.cc.ai.product.alias.tree</field>
+        <field name="model">hd.cc.ai.product.alias</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="company_id" optional="hide"/>
+                <field name="counterparty_id" optional="show"/>
+                <field name="delivery_point_id"/>
+                <field name="phrase"/>
+                <field name="phrase_key" readonly="1" optional="show"/>
+                <field name="product_id"/>
+                <field name="confirmed_count"/>
+                <field name="auto_confirmed_count"/>
+                <field name="last_confirmed_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="hd_cc_ai_product_alias_view_form_action" model="ir.actions.act_window">
+        <field name="name">Learned Product Aliases</field>
+        <field name="res_model">hd.cc.ai.product.alias</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="hd_cc_ai_menu_product_alias"
+              parent="hd_cc.hd_cc_menu_root"
+              groups="hd_cc.group_hd_cc_manager"
+              sequence="36"
+              name="AI Learned Aliases"
+              action="hd_cc_ai_product_alias_view_form_action"/>
+
+</odoo>

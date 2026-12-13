@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hd_cc_ai_order_draft_user,access.hd.cc.ai.order.draft.user,model_hd_cc_ai_order_draft,hd_cc.group_hd_cc_user,1,1,0,0
+access_hd_cc_ai_order_draft_manager,access.hd.cc.ai.order.draft.manager,model_hd_cc_ai_order_draft,hd_cc.group_hd_cc_manager,1,1,1,1
+access_hd_cc_ai_order_draft_line_user,access.hd.cc.ai.order.draft.line.user,model_hd_cc_ai_order_draft_line,hd_cc.group_hd_cc_user,1,1,1,0
+access_hd_cc_ai_order_draft_line_manager,access.hd.cc.ai.order.draft.line.manager,model_hd_cc_ai_order_draft_line,hd_cc.group_hd_cc_manager,1,1,1,1
+access_hd_cc_ai_product_alias_user,access.hd.cc.ai.product.alias.user,model_hd_cc_ai_product_alias,hd_cc.group_hd_cc_user,1,0,0,0
+access_hd_cc_ai_product_alias_manager,access.hd.cc.ai.product.alias.manager,model_hd_cc_ai_product_alias,hd_cc.group_hd_cc_manager,1,1,1,1

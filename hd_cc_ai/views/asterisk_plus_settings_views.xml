@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="asterisk_settings_form_ai" model="ir.ui.view">
+        <field name="name">asterisk_plus.settings.form.ai</field>
+        <field name="model">asterisk_plus.settings</field>
+        <field name="inherit_id" ref="asterisk_plus.asterisk_settings_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='transcription']" position="after">
+                <page name="ai_orders" string="AI Orders">
+                    <group>
+                        <group string="Engine">
+                            <field name="ai_auto_order_from_voicemail"/>
+                            <field name="ai_extractor_impl"/>
+                            <field name="ai_bedrock_model_id" invisible="ai_extractor_impl != 'bedrock'"/>
+                            <field name="ai_bedrock_fallback_model_id" invisible="ai_extractor_impl != 'bedrock'"/>
+                            <field name="ai_bedrock_region" invisible="ai_extractor_impl != 'bedrock'"
+                                   placeholder="eu-central-1"/>
+                            <field name="ai_anthropic_model_id" invisible="ai_extractor_impl != 'anthropic'"/>
+                            <field name="ai_anthropic_api_key" password="True"
+                                   invisible="ai_extractor_impl != 'anthropic'"/>
+                            <field name="ai_fallback_responsible_user_id"/>
+                            <field name="ai_default_company_id"/>
+                            <field name="ai_order_user_id"/>
+                        </group>
+                        <group string="Matching thresholds">
+                            <field name="ai_min_confidence"/>
+                            <field name="ai_fuzzy_high_score"/>
+                            <field name="ai_qty_anomaly_ratio"/>
+                            <field name="ai_asr_min_word_confidence"/>
+                            <field name="ai_llm_product_choice"/>
+                            <field name="ai_llm_choice_confidence" invisible="not ai_llm_product_choice"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
